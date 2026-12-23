@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-07",
+  "dependencies": [
+    {"name": "numpy", "constraint": ">=1.26,<2.5", "license": "BSD-3-Clause", "purpose": "array calculations", "distribution": "undecided", "commercial_risk": "low; verify resolved release"},
+    {"name": "pandas", "constraint": ">=2.2,<3", "license": "BSD-3-Clause", "purpose": "tabular data and Excel/CSV import", "distribution": "undecided", "commercial_risk": "low; verify resolved release"},
+    {"name": "openpyxl", "constraint": ">=3.1,<4", "license": "MIT", "purpose": "Excel workbook reading", "distribution": "undecided", "commercial_risk": "low; verify resolved release"},
+    {"name": "xlrd", "constraint": ">=2.0,<3", "license": "BSD-3-Clause", "purpose": "legacy .xls workbook reading", "distribution": "undecided", "commercial_risk": "low; verify resolved release"},
+    {"name": "scipy", "constraint": ">=1.12,<2", "license": "BSD-3-Clause", "purpose": "cKDTree spatial queries, Gaussian display smoothing, Pearson statistics, and Hungarian label alignment", "distribution": "undecided", "commercial_risk": "low; verify resolved release"},
+    {"name": "scikit-learn", "constraint": ">=1.4,<2", "license": "BSD-3-Clause", "purpose": "K-means, scaling, silhouette, and Davies-Bouldin evaluation", "distribution": "undecided", "commercial_risk": "low; verify resolved release"},
+    {"name": "matplotlib", "constraint": ">=3.8,<4", "license": "PSF-based", "purpose": "scientific plots", "distribution": "undecided", "commercial_risk": "low; verify resolved release"},
+    {"name": "networkx", "constraint": ">=3.2,<4", "license": "BSD-3-Clause", "purpose": "region interaction graph construction and deterministic spring layout", "distribution": "undecided", "commercial_risk": "low; retain BSD notice when distributed"},
+    {"name": "shapely", "constraint": ">=2.0,<3", "license": "BSD-3-Clause", "purpose": "GeoJSON Polygon/MultiPolygon parsing, merging, and bounds validation", "distribution": "undecided", "commercial_risk": "low; retain BSD notice when distributed"},
+    {"name": "PySide6", "constraint": ">=6.7,<7", "license": "LGPL-3.0-or-GPL-3.0", "purpose": "dynamic desktop GUI", "distribution": "yes; future", "commercial_risk": "requires LGPL distribution compliance review"},
+    {"name": "openslide-python", "constraint": "==1.4.7", "license": "LGPL-2.1-only", "purpose": "read-only WSI API binding", "distribution": "not bundled in phase 1", "commercial_risk": "review LGPL compliance before shipping"},
+    {"name": "openslide-bin", "constraint": "==4.0.1.2", "license": "LGPL-2.1 and component notices", "purpose": "dynamic OpenSlide binaries", "distribution": "not bundled in phase 1", "commercial_risk": "corresponding sources and all wheel notices required"},
+    {"name": "tifffile", "constraint": "==2025.10.16", "license": "BSD-3-Clause", "purpose": "TIFF indexing and streaming OME-TIFF output", "distribution": "not bundled in phase 1", "commercial_risk": "retain BSD notice"},
+    {"name": "imagecodecs", "constraint": "==2025.8.2", "license": "BSD-3-Clause and component notices", "purpose": "native tile codecs", "distribution": "not bundled in phase 1", "commercial_risk": "compiled component review before frozen distribution"},
+    {"name": "zarr", "constraint": "==3.1.3", "license": "MIT", "purpose": "chunked TIFF access", "distribution": "not bundled in phase 1", "commercial_risk": "check transitive wheels including LGPL CRC32C"},
+    {"name": "pip-licenses", "constraint": ">=5,<6", "license": "MIT", "purpose": "CI dependency license inventory", "distribution": "development only", "commercial_risk": "low; review report"}
+  ]
+}
