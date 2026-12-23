@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>病理切片标注与细胞空间分析</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#163447;font:15px/1.55 "Microsoft YaHei",sans-serif}header{display:flex;align-items:center;gap:18px;padding:14px 3%;background:#10293d;color:white}h1{font-size:21px;margin:0}header small{font-size:14px;color:#93e8d1;margin-left:auto}
+main{margin:18px auto;width:min(95%,1540px);display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:16px}section,aside{background:white;border:1px solid #d6e1e4;border-radius:12px;overflow:hidden;align-self:start}nav,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}nav,footer{padding:12px 15px}footer{justify-content:space-between;font-size:14px;color:#506778}
+button,label.file,select,input{font:inherit;background:#fff;border:1px solid #b9cbd2;color:#204457;padding:6px 11px;border-radius:6px;cursor:pointer}button.on,button:hover,.file:hover{background:#006a63;color:white;border-color:#006a63}input{width:78px;padding:4px;cursor:auto}canvas{width:100%;display:block;background:#07162b;cursor:grab;touch-action:none}aside{padding:17px}h2{margin:0 0 10px;font-size:18px}h3{font-size:15px;margin:15px 0 6px}p{margin:8px 0 12px;color:#526877;font-size:14px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e1e9ec;padding:7px 3px;text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{color:#28526a}tr:last-child{color:#00655d;font-weight:bold;background:#e9f8f5}output{display:block;color:#00675a;font-size:14px;margin:8px 0}details{padding:12px 16px;border-top:1px solid #e1e9ec}summary{cursor:pointer;font-weight:bold}#key{margin:0;padding:9px 16px;background:#102339;color:#fff;font-size:14px}.sp{margin-left:auto}#message{color:#9e4424}select{padding:5px}
+@media(max-width:1040px){main{grid-template-columns:1fr}header{flex-wrap:wrap}aside{width:100%}header small{margin:0}}
+</style>
+<header><h1>病理切片标注与细胞空间分析</h1><small id="badge">模拟视野　仅供教学</small></header>
+<main>
+<section>
+<nav id="views"><button data-v="0">切片浏览</button><button data-v="1">区域标注</button><button data-v="2">蛋白表达</button><button data-v="3">表达聚类</button><button data-v="4">最近邻</button><button class="sp" id="home">复位视野</button></nav>
+<canvas id="view" width="1440" height="960"></canvas>
+<div id="key"></div>
+<footer><span id="position">滚轮缩放，拖动平移</span><span id="info"></span></footer>
+<details><summary>导入自己的局部图像和点表</summary>
+<p>选填一张对应的 PNG / JPEG（1200 × 800 以外的尺寸也支持），必选 CSV，表头 id,x,y,p,q，坐标为原图像素。无图时用空白底。导入前确认标定值。所有计算都在本地进行。</p>
+<div class="bar"><label class="file">选择图像<input type="file" accept="image/png,image/jpeg" id="photo" hidden></label><label class="file">选择点表<input type="file" accept=".csv" id="file" hidden></label><button id="apply">载入并计算</button><button id="reset">恢复模拟样本</button></div>
+<p id="message"></p></details>
+</section>
+<aside>
+<h2>两区对照</h2>
+<div class="bar"><button id="drawA">重画 A</button><button id="drawB">重画 B</button><button id="boxes">初始区域</button></div>
+<p id="tip">点击重画后，在图中按住左键拉出矩形。按 Esc 取消。</p>
+<div class="bar">标定 <input id="scale" type="number" value="0.5" min="0.001" max="1000" step="any"> µm/px <select id="direction" aria-label="距离方向"><option value="P">P 至 Q</option><option value="Q">Q 至 P</option></select></div>
+<h3>邻域半径</h3><div class="bar" id="radii"><button>5 µm</button><button>10 µm</button><button>15 µm</button><button>20 µm</button></div>
+<table><thead><tr><th>统计量</th><th>区域 A</th><th>区域 B</th></tr></thead><tbody id="metrics"></tbody></table>
+<output id="diff"></output>
+<p id="desc"></p>
+<div class="bar"><button id="pairs">导出逐点 CSV</button><button id="save">保存参数与结果</button></div>
+</aside>
+</main>
+<script src="analysis.js"></script>
+<script src="viewer.js"></script>
+</html>
